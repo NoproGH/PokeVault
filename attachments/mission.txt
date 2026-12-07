@@ -1,0 +1,390 @@
+# MISSION PRIORITAIRE : RECONSTRUIRE L'EXPÉRIENCE D'OUVERTURE DES BOOSTERS
+
+Tu es un développeur senior spécialisé dans les jeux vidéo web, les animations interactives 3D et les expériences mobiles premium.
+
+Je souhaite que tu reconstruises entièrement le système d'ouverture des boosters de mon application Pokémon.
+
+## OBJECTIF
+
+Je veux retrouver le même type d'expérience, le même déroulement et les mêmes sensations que l'ouverture des boosters dans Pokémon TCG Pocket.
+
+Il ne s'agit PAS de créer une simple animation où un booster disparaît et où cinq cartes apparaissent.
+
+Je veux reproduire le rituel interactif d'ouverture d'un véritable paquet de cartes :
+
+- Choisir un booster.
+- Observer et manipuler physiquement le paquet.
+- Pouvoir le faire pivoter.
+- Choisir son orientation.
+- Déchirer son ouverture avec un geste précis.
+- Voir les cartes sortir du paquet.
+- Les découvrir progressivement, une par une.
+- Pouvoir manipuler les cartes.
+- Profiter d'animations spéciales pour les découvertes rares.
+- Ajouter les cartes à sa collection.
+
+L'objectif est de retrouver au maximum le ressenti et les principes d'interaction de Pokémon TCG Pocket, avec une identité graphique originale et sans copier ses illustrations, ses ressources audio ou son interface à l'identique.
+
+**Ne transforme pas cette demande en une animation générique. Il faut développer une véritable interaction physique simulée.**
+
+---
+
+# 1. SÉLECTION ET PRÉSENTATION DES BOOSTERS
+
+Lorsque le joueur clique sur « Ouvrir un booster », afficher un écran immersif dédié.
+
+Le booster doit être présenté au centre de l'écran.
+
+Créer un carrousel horizontal ou circulaire de plusieurs exemplaires visuels du booster sélectionné.
+
+Le joueur doit pouvoir :
+
+- Faire défiler les boosters.
+- Faire glisser le doigt pour les déplacer.
+- Utiliser la souris sur PC.
+- Faire pivoter le paquet.
+- Observer sa face avant et sa face arrière.
+
+Le paquet doit avoir un véritable effet de profondeur 3D.
+
+Ne pas afficher une simple image statique.
+
+Créer :
+- Une légère rotation permanente.
+- Un mouvement flottant subtil.
+- Des ombres dynamiques.
+- Une perspective réaliste.
+- Des transitions fluides.
+- Un éclairage soigné.
+
+Le booster sélectionné doit être nettement mis en avant.
+
+# 2. MANIPULATION DU BOOSTER
+
+Le joueur doit pouvoir manipuler le paquet avant de l'ouvrir.
+
+C'est une étape essentielle.
+
+Utiliser une interaction basée sur le déplacement du pointeur :
+
+- Sur mobile : toucher et glisser avec le doigt.
+- Sur PC : cliquer et déplacer avec la souris.
+
+Le paquet doit réagir aux mouvements :
+- Rotation horizontale.
+- Rotation verticale.
+- Inclinaison.
+- Perspective 3D.
+- Retours élastiques lorsque le joueur relâche le paquet.
+
+Permettre au joueur de retourner le booster pour visualiser sa face arrière.
+
+Prévoir deux possibilités :
+- Ouverture face avant.
+- Ouverture face arrière.
+
+Le choix de l'orientation doit modifier l'ordre dans lequel les cartes seront révélées, sans modifier les récompenses obtenues.
+
+Le booster doit sembler être un objet que l'on manipule réellement.
+
+# 3. OUVERTURE PHYSIQUE DU PAQUET
+
+C'est la mécanique la plus importante.
+
+Je veux une véritable interaction de déchirure.
+
+Ne pas faire disparaître le paquet avec un simple fondu ou un zoom.
+
+Le joueur doit effectuer un mouvement de glissement sur la zone de fermeture supérieure du booster.
+
+Afficher une ligne discrète ou un indice visuel qui indique le geste attendu.
+
+Pendant le mouvement :
+
+- Le paquet suit légèrement le doigt.
+- La zone de fermeture commence à se déformer.
+- Une ligne de déchirure apparaît.
+- L'emballage semble se séparer progressivement.
+- Une animation de matière accompagne le mouvement.
+- La partie supérieure du paquet finit par se détacher.
+- Un effet sonore de déchirure accompagne l'action.
+- Une vibration tactile légère est déclenchée sur les appareils compatibles.
+
+Le geste doit être réellement interactif.
+
+Il faut détecter la progression du glissement et déclencher l'ouverture uniquement lorsque le seuil nécessaire est atteint.
+
+Si le joueur relâche trop tôt, le paquet revient naturellement à son état initial.
+
+Utiliser une animation de ressort pour rendre les mouvements naturels.
+
+# 4. SORTIE DES CARTES
+
+Lorsque le booster est ouvert, afficher les cartes encore face cachée.
+
+Elles doivent sortir visuellement du paquet.
+
+Créer une pile de cartes avec :
+- Une perspective 3D.
+- Un léger décalage entre les cartes.
+- Une animation d'extraction.
+- Une ombre réaliste.
+- Une profondeur visuelle.
+
+Les dos des cartes doivent être visibles avant leur révélation.
+
+La transition doit donner la sensation que les cartes se trouvent réellement à l'intérieur du booster.
+
+Ne révéler aucune carte automatiquement à cette étape.
+
+L'utilisateur doit ensuite pouvoir découvrir les cartes individuellement.
+
+# 5. RÉVÉLATION INDIVIDUELLE DES CARTES
+
+Je veux une mécanique de révélation progressive.
+
+Chaque carte est présentée face cachée.
+
+Le joueur effectue un geste pour découvrir la carte suivante.
+
+Sur mobile :
+- Glissement du doigt.
+- Interaction tactile naturelle.
+
+Sur PC :
+- Glissement à la souris.
+- Clic pour avancer.
+
+La carte doit se retourner avec une animation 3D réaliste.
+
+Elle doit pivoter sur son axe, avec une vraie séparation visuelle entre le verso et le recto.
+
+Pendant la révélation :
+- La carte avance légèrement vers le premier plan.
+- La rotation s'effectue.
+- L'illustration apparaît.
+- Le nom du Pokémon devient visible.
+- La rareté est affichée.
+- Un effet lumineux accompagne la découverte.
+
+Chaque carte doit être présentée individuellement.
+
+Ne jamais afficher directement les cinq cartes en grille pendant cette étape.
+
+Prévoir un indicateur discret du nombre de cartes restantes.
+
+Exemple : 2 / 5.
+
+Le rythme doit être agréable et laisser le temps d'admirer les illustrations.
+
+# 6. MANIPULATION DES CARTES RÉVÉLÉES
+
+Une fois une carte révélée, le joueur doit pouvoir la manipuler.
+
+Créer un effet de carte physique en 3D.
+
+Lorsque le joueur déplace la souris ou son doigt :
+- La carte s'incline.
+- Les reflets holographiques changent de position.
+- Les différentes couches de brillance réagissent au mouvement.
+- Une profondeur subtile se crée.
+- L'illustration reste parfaitement lisible.
+
+Pour les cartes rares, rendre les effets plus spectaculaires.
+
+Les animations doivent fonctionner avec la souris et les écrans tactiles.
+
+Ne pas simuler un effet holographique uniquement avec un dégradé CSS statique : les reflets doivent véritablement suivre le mouvement du joueur.
+
+# 7. ANIMATIONS DE RARETÉ
+
+Créer plusieurs niveaux d'intensité.
+
+**Carte commune :**
+Retournement simple et rapide.
+
+**Carte peu commune :**
+Petit reflet lumineux.
+
+**Carte rare :**
+Flash et effet holographique plus marqué.
+
+**Carte ultra rare :**
+Transition spéciale et zoom sur la carte.
+
+**Carte illustration spéciale :**
+Animation exceptionnelle avec mise en valeur de l'illustration, reflets et particules.
+
+**Carte secrète :**
+Séquence de révélation particulière et spectaculaire.
+
+L'apparition d'une carte rare doit être un événement.
+
+Ne pas déclencher des animations exceptionnelles pour toutes les cartes.
+
+Le système doit être lié aux raretés déjà définies dans la base de données.
+
+Les probabilités et les récompenses ne doivent jamais être modifiées par les animations.
+
+# 8. REVEAL FINAL ET AJOUT À LA COLLECTION
+
+Après la révélation de la dernière carte, proposer un geste final permettant de valider la découverte et d'ajouter les cartes à la collection.
+
+Créer une transition élégante :
+- Les cartes se regroupent.
+- Elles se déplacent vers la collection.
+- Un effet lumineux confirme leur enregistrement.
+
+Une fois l'ajout terminé, afficher le résumé d'ouverture existant.
+
+Conserver les statistiques actuelles :
+- Nouvelles cartes.
+- Doublons.
+- Meilleure rareté.
+- Solde de PokéCoins.
+- Cartes obtenues.
+
+Ne pas supprimer le système de résumé actuel.
+
+# 9. FIDÉLITÉ DES INTERACTIONS
+
+Le plus important n'est pas simplement le visuel, mais la manière dont le joueur interagit avec le booster.
+
+Je veux retrouver ces sensations :
+
+- Manipuler un paquet avant de l'ouvrir.
+- Faire tourner le paquet.
+- Le retourner.
+- Déchirer physiquement son ouverture.
+- Voir les cartes sortir.
+- Retourner les cartes une par une.
+- Manipuler les cartes révélées.
+- Découvrir une carte rare avec une animation spéciale.
+
+Chaque étape doit être distincte.
+
+Ne pas raccourcir artificiellement le parcours en faisant apparaître immédiatement le résumé d'ouverture.
+
+Ne pas remplacer les interactions tactiles par de simples boutons.
+
+Prévoir toutefois un bouton de secours pour les utilisateurs qui ne peuvent pas effectuer certains gestes.
+
+# 10. IMPLÉMENTATION TECHNIQUE
+
+Avant toute modification, inspecter l'intégralité du système actuel.
+
+Identifier :
+- Le composant d'ouverture du booster.
+- Le composant de carte.
+- Les animations déjà présentes.
+- Le système de génération des récompenses.
+- Le système d'enregistrement de la collection.
+
+Conserver les données existantes.
+
+Utiliser les technologies déjà présentes dans le projet.
+
+Privilégier :
+- Framer Motion pour les animations.
+- CSS 3D pour les transformations.
+- Pointer Events pour gérer souris et tactile.
+- Web Audio API pour les sons originaux.
+- Vibration API lorsque disponible.
+- Des animations optimisées à 60 FPS lorsque possible.
+
+Architecture conseillée :
+
+BoosterSelection
+BoosterCarousel
+Booster3D
+BoosterManipulation
+BoosterTearInteraction
+CardStack
+CardReveal
+Card3DInteraction
+RareCardAnimation
+CollectionTransfer
+OpeningSummary
+
+Éviter de créer un énorme composant unique.
+
+Séparer les différents états de l'ouverture.
+
+Exemple de machine à états :
+
+IDLE
+→ BOOSTER_SELECTION
+→ BOOSTER_MANIPULATION
+→ BOOSTER_ORIENTATION
+→ BOOSTER_TEARING
+→ BOOSTER_OPENED
+→ CARD_EXTRACTION
+→ CARD_REVEAL
+→ CARD_INTERACTION
+→ NEXT_CARD
+→ FINAL_REWARD
+→ COLLECTION_TRANSFER
+→ OPENING_SUMMARY
+
+Chaque transition doit être correctement gérée.
+
+Empêcher les clics multiples et les interactions qui pourraient faire sauter plusieurs étapes.
+
+Les récompenses doivent être calculées et enregistrées côté serveur avant leur révélation. Les animations ne doivent servir qu'à présenter des récompenses déjà déterminées.
+
+# 11. COMPATIBILITÉ MOBILE ET PC
+
+Sur mobile :
+- Interactions tactiles naturelles.
+- Gestes fluides.
+- Vibrations si disponibles.
+- Interface plein écran.
+- Aucune zone de déchirure trop petite.
+- Cartes adaptées à la largeur du téléphone.
+
+Sur PC :
+- Manipulation avec la souris.
+- Rotation du booster.
+- Glissement pour déchirer le paquet.
+- Retournement des cartes avec clic ou glissement.
+- Perspective 3D.
+- Utilisation confortable de l'espace disponible.
+
+Les deux versions doivent offrir la même expérience fonctionnelle.
+
+# 12. TESTS OBLIGATOIRES
+
+Ne considère pas cette mission terminée après avoir simplement écrit les composants.
+
+Lance réellement l'application et teste l'intégralité du processus.
+
+Vérifie :
+1. La sélection du booster.
+2. Le déplacement dans le carrousel.
+3. La rotation du paquet.
+4. Le retournement avant/arrière.
+5. Le geste de déchirure.
+6. L'ouverture de l'emballage.
+7. L'apparition des cartes face cachée.
+8. Le retournement individuel.
+9. L'effet 3D des cartes.
+10. Les animations de rareté.
+11. La dernière révélation.
+12. L'enregistrement de la collection.
+13. Le résumé final.
+
+Teste aussi bien sur smartphone que sur PC.
+
+Corrige les bugs avant de considérer le travail terminé.
+
+## INSTRUCTION FINALE
+
+Ne te contente surtout pas de me proposer une architecture ou une liste de composants.
+
+Examine le projet existant, modifie réellement le code et réalise cette nouvelle expérience d'ouverture de boosters.
+
+Je veux que lorsque quelqu'un ouvre un paquet dans mon application, il retrouve les mêmes grands moments interactifs et le même plaisir de découverte que dans Pokémon TCG Pocket.
+
+**La priorité absolue est la qualité de l'interaction physique simulée : rotation du paquet, déchirure, extraction des cartes, révélation individuelle et manipulation 3D.**
+
+Prends le temps de faire fonctionner chaque étape correctement plutôt que de produire une animation superficielle.

@@ -1,0 +1,10 @@
+node_modules
+.next
+.tools
+data/.cache
+data/pokevault.db
+data/pokevault.db-wal
+data/pokevault.db-shm
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
