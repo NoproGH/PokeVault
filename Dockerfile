@@ -34,7 +34,6 @@ COPY --from=build /app/data/schema.sql ./data/schema.sql
 COPY --from=build /app/data/pokedex.json ./data/pokedex.json
 
 RUN mkdir -p /data
-VOLUME ["/data"]
 
 EXPOSE 3000
 
