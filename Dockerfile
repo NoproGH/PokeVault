@@ -19,7 +19,6 @@ FROM node:24-bookworm-slim AS run
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
-    PORT=3000 \
     POKEVAULT_DB=/data/pokevault.db
 
 COPY --from=deps /app/node_modules ./node_modules
