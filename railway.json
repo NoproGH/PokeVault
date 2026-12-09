@@ -5,7 +5,7 @@
     "dockerfilePath": "Dockerfile"
   },
   "deploy": {
-    "startCommand": "node scripts/seed.mjs && npm run start",
+    "startCommand": "node scripts/seed.mjs && node node_modules/next/dist/bin/next start -H 0.0.0.0 -p ${PORT:-3000}",
     "healthcheckPath": "/api/health",
     "healthcheckTimeout": 120,
     "restartPolicyType": "ON_FAILURE",

@@ -37,5 +37,6 @@ RUN mkdir -p /data
 EXPOSE 3000
 
 # Le seed est idempotent : il préserve les collections existantes et ne crée le
-# contenu qu'une seule fois.
-CMD ["sh", "-c", "node scripts/seed.mjs && npm run start"]
+# contenu qu'une seule fois. Le port vient de Railway (PORT), avec 3000 en
+# secours ; l'écoute explicite sur 0.0.0.0 est requise par le proxy Railway.
+CMD ["sh", "-c", "node scripts/seed.mjs && node node_modules/next/dist/bin/next start -H 0.0.0.0 -p ${PORT:-3000}"]
