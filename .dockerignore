@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.gitignore
+.tools
+attachments
+data/pokevault.db
+data/pokevault.db-wal
+data/pokevault.db-shm
+data/.cache
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+Dockerfile
+.dockerignore

@@ -25,12 +25,20 @@ Aucun achat réel : toute l'économie repose sur les PokéCoins gagnés en jouan
 
 ## Démarrage
 
-Prérequis : **Node.js 22.5+** (le projet est développé et testé avec Node 26), npm.
+Prérequis : **Node.js 24** (minimum 22.13 pour `node:sqlite`), npm.
 
 ```bash
 npm install
 npm run seed     # crée data/pokevault.db et insère séries, cartes, missions, compte démo
 npm run dev      # http://localhost:3000
+```
+
+Pour lancer la version de production en local :
+
+```bash
+npm run build
+npm run seed
+npm run start    # http://localhost:3000
 ```
 
 Comptes fournis par le seed :
@@ -50,6 +58,7 @@ Le bouton « Découvrir avec le compte démo » de la page de connexion ouvre le
 | `npm run typecheck` | Vérification TypeScript seule |
 | `npm run seed` | Seed idempotent (préserve les collections existantes) |
 | `npm run reset:db` | Supprime la base puis la recrée intégralement |
+| `node scripts/make-icons.mjs` | Régénère les icônes PNG (PWA, favicon, Apple) |
 
 La base est stockée dans `data/pokevault.db`. Le chemin peut être surchargé avec la variable d'environnement `POKEVAULT_DB`.
 
@@ -93,6 +102,55 @@ scripts/
 - Les cookies de session sont `httpOnly`, `sameSite=lax`, valables 30 jours.
 - Les ouvertures utilisent un identifiant de requête fourni par le client : un rejeu renvoie le résultat initial au lieu de débiter à nouveau.
 - Les missions quotidiennes non réclamées expirent à minuit et sont purgées automatiquement.
+
+## Déploiement public (Railway + Docker)
+
+PokéVault utilise SQLite sur fichier : il lui faut un serveur avec un **disque persistant** et **une seule instance**. C'est pourquoi le déploiement est prévu pour [Railway](https://railway.com) avec l'image Docker du dépôt (Netlify, Vercel et les plateformes sans disque persistant ne conviennent pas).
+
+### 1. Pousser le code sur GitHub
+
+```bash
+git add .
+git commit -m "PokéVault : version publique"
+git push -u origin main
+```
+
+### 2. Créer le service Railway
+
+1. Sur Railway : **New Project → Deploy from GitHub repo**, choisir le dépôt.
+2. Railway détecte `railway.json` et construit le `Dockerfile`.
+3. Dans l'onglet **Variables**, ajouter :
+
+| Variable | Valeur | Rôle |
+| --- | --- | --- |
+| `POKEVAULT_DB` | `/data/pokevault.db` | Base SQLite sur le volume (déjà la valeur par défaut de l'image) |
+| `PV_PUBLIC` | `1` | Mode public : ne crée pas le compte `root/root` |
+| `PV_ADMIN_PASSWORD` | *mot de passe fort* | Crée `root` avec ce mot de passe (facultatif) |
+
+> Sans `PV_ADMIN_PASSWORD` en mode public, **aucun compte administrateur** n'est créé. Ne jamais déployer avec `root/root`.
+
+4. Dans **Settings → Volumes**, ajouter un volume monté sur **`/data`**. Sans lui, la base est perdue à chaque redéploiement.
+5. Dans **Settings → Networking**, cliquer sur **Generate Domain** pour obtenir une URL HTTPS publique (si un port cible est demandé, indiquer **3000**). Le cookie de session étant `secure` en production, HTTPS est obligatoire (fourni par Railway).
+
+Le seed est rejoué à chaque démarrage (`node scripts/seed.mjs`), de façon idempotente : il ne réinitialise jamais les collections existantes.
+
+### 3. Vérifier
+
+- `https://<domaine>/api/health` doit répondre `200` avec `{"ok":true}`.
+- Ouvrir le site, créer un compte et ouvrir un booster.
+- Sur Android, le navigateur propose « Installer l'application » grâce au manifeste PWA et au service worker (`public/sw.js`). Sur iOS : Partager → « Sur l'écran d'accueil ».
+
+### Sauvegardes et limites
+
+- **Instance unique obligatoire** : SQLite ne supporte pas plusieurs conteneurs écrivant le même fichier. Ne pas augmenter le nombre de réplicas.
+- Sauvegarder régulièrement le volume (fichiers `pokevault.db`, `pokevault.db-wal`, `pokevault.db-shm`) ou télécharger une copie via `railway ssh` :
+
+  ```bash
+  railway ssh --service pokevault "cp /data/pokevault.db /data/backup-$(date +%F).db"
+  ```
+
+- Les artworks sont chargés depuis `raw.githubusercontent.com` : aucune image à héberger.
+- Coût indicatif : offre Railway minimale avec volume, quelques dollars par mois selon l'usage.
 
 ## Licence
 

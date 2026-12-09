@@ -827,12 +827,26 @@ try {
   }
 
   // Compte administrateur ---------------------------------------------------
-  // root / root : accès de test avec un solde de PokéCoins illimité (affiché ∞).
+  // En local : root / root, pratique pour tester.
+  // En public (PV_PUBLIC=1) : le compte n'est créé que si PV_ADMIN_PASSWORD est
+  // fourni. Sans ce garde-fou, n'importe qui pourrait se connecter en admin.
+  const publicMode = process.env.PV_PUBLIC === "1";
+  const adminPassword = (process.env.PV_ADMIN_PASSWORD ?? "").trim();
   const rootId = "usr_root_admin";
   const existingRoot = db
     .prepare("SELECT id FROM users WHERE username = ? COLLATE NOCASE")
     .get("root");
-  if (!existingRoot) {
+
+  if (publicMode && !adminPassword) {
+    console.log(
+      "  Mode public : compte admin non créé (définir PV_ADMIN_PASSWORD pour l'activer).",
+    );
+    if (existingRoot) {
+      console.log(
+        "  ⚠ Un compte « root » existe déjà dans cette base : définir PV_ADMIN_PASSWORD ou le supprimer.",
+      );
+    }
+  } else if (!existingRoot) {
     db.prepare(`
       INSERT INTO users (id, username, password_hash, avatar, level, experience, pokecoins,
         is_admin, created_at, last_seen_at, settings)
@@ -840,7 +854,7 @@ try {
     `).run(
       rootId,
       "root",
-      hashPassword("root"),
+      hashPassword(adminPassword || "root"),
       "493",
       100,
       0,
@@ -853,6 +867,12 @@ try {
     db.prepare(
       "UPDATE users SET is_admin = 1, pokecoins = MAX(pokecoins, ?) WHERE id = ?",
     ).run(INFINITE_COINS, existingRoot.id);
+    if (adminPassword) {
+      db.prepare("UPDATE users SET password_hash = ? WHERE id = ?").run(
+        hashPassword(adminPassword),
+        existingRoot.id,
+      );
+    }
   }
 
   // Collection de démonstration --------------------------------------------
@@ -899,6 +919,13 @@ try {
   console.log("\n✓ Seed terminé");
   console.log(`  Base : ${DB_PATH}`);
   console.log("  Compte démo : Dresseur / pokevault");
+  if (publicMode) {
+    console.log(
+      adminPassword
+        ? "  Mode public actif : compte admin protégé par PV_ADMIN_PASSWORD."
+        : "  Mode public actif : aucun compte administrateur.",
+    );
+  }
 } catch (err) {
   db.exec("ROLLBACK");
   console.error(err);
