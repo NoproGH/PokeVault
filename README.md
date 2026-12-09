@@ -44,7 +44,7 @@ npm run start    # http://localhost:3000
 Comptes fournis par le seed :
 
 - **Dresseur** / **pokevault** — compte de démonstration classique.
-- **root** / **root** — compte administrateur (niveau 100, PokéCoins illimités affichés ∞).
+- **root** / **root** — compte administrateur (niveau 100, PokéCoins illimités affichés ∞). Créé uniquement lors d'un seed local : en production, définir `PV_ADMIN_PASSWORD` (voir « Déploiement »).
 
 Le bouton « Découvrir avec le compte démo » de la page de connexion ouvre le compte Dresseur.
 
@@ -124,7 +124,7 @@ git push -u origin main
 | Variable | Valeur | Rôle |
 | --- | --- | --- |
 | `POKEVAULT_DB` | `/data/pokevault.db` | Base SQLite sur le volume (déjà la valeur par défaut de l'image) |
-| `PV_PUBLIC` | `1` | Mode public : ne crée pas le compte `root/root` |
+| `PV_PUBLIC` | `1` | Mode public : ne crée pas le compte `root/root` (aussi appliqué automatiquement quand `NODE_ENV=production`, comme dans l'image Docker) |
 | `PV_ADMIN_PASSWORD` | *mot de passe fort* | Crée `root` avec ce mot de passe (facultatif) |
 
 > Sans `PV_ADMIN_PASSWORD` en mode public, **aucun compte administrateur** n'est créé. Ne jamais déployer avec `root/root`.

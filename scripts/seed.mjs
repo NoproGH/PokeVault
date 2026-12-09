@@ -828,9 +828,11 @@ try {
 
   // Compte administrateur ---------------------------------------------------
   // En local : root / root, pratique pour tester.
-  // En public (PV_PUBLIC=1) : le compte n'est créé que si PV_ADMIN_PASSWORD est
-  // fourni. Sans ce garde-fou, n'importe qui pourrait se connecter en admin.
-  const publicMode = process.env.PV_PUBLIC === "1";
+  // En public (PV_PUBLIC=1, ou NODE_ENV=production dans l'image Docker) : le
+  // compte n'est créé que si PV_ADMIN_PASSWORD est fourni. Sans ce garde-fou,
+  // n'importe qui pourrait se connecter en admin.
+  const publicMode =
+    process.env.PV_PUBLIC === "1" || process.env.NODE_ENV === "production";
   const adminPassword = (process.env.PV_ADMIN_PASSWORD ?? "").trim();
   const rootId = "usr_root_admin";
   const existingRoot = db
