@@ -74,7 +74,7 @@ export default async function ProfilePage() {
                 className="size-full object-contain p-1"
               />
             </span>
-            <div>
+            <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
                   {user.username}
@@ -164,7 +164,7 @@ export default async function ProfilePage() {
           unlocked={shop.unlocked}
         />
 
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           {favorite ? (
             <section className="pv-glass rounded-3xl p-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-mist-500">

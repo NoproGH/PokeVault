@@ -55,7 +55,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       </span>
       {!compact ? (
         <span className="flex flex-col leading-none">
-          <span className="font-display text-[1.05rem] font-extrabold tracking-[0.16em] text-white">
+          <span className="font-display text-[1.05rem] font-extrabold tracking-[0.16em] text-white max-[359px]:text-[0.95rem]">
             POKÉVAULT
           </span>
           <span className="mt-1 text-[0.55rem] font-semibold tracking-[0.34em] text-mist-500">
@@ -185,7 +185,7 @@ export function AppFrame({
 
       {/* Header mobile */}
       <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-vault-950/75 backdrop-blur-2xl lg:hidden">
-        <div className="flex h-16 items-center justify-between gap-3 px-4">
+        <div className="flex h-16 items-center justify-between gap-3 px-4 max-[359px]:gap-1.5 max-[359px]:px-3">
           <Logo />
           <div className="flex items-center gap-2">
             <Link

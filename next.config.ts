@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Le badge flottant de Next.js (mode dev) recouvre la barre de navigation
+  // mobile en bas à droite : on le masque, les erreurs restent dans le terminal.
+  devIndicators: false,
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "raw.githubusercontent.com" },

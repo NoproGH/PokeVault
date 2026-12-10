@@ -160,7 +160,7 @@ export function AuthForm() {
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="pv-input pr-11"
+                className="pv-input pv-input-action pr-11"
                 placeholder={mode === "register" ? "6 caractères minimum" : "Votre mot de passe"}
                 autoComplete={mode === "login" ? "current-password" : "new-password"}
                 minLength={mode === "register" ? 6 : undefined}

@@ -238,8 +238,8 @@ export function CollectionBrowser({
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Rechercher un Pokémon, une série…"
-              className="pv-input h-11 pl-10 pr-9 text-sm"
+              placeholder="Rechercher un Pokémon…"
+              className="pv-input pv-input-search h-11 text-sm"
               aria-label="Rechercher dans la collection"
             />
             {query ? (
@@ -305,11 +305,11 @@ export function CollectionBrowser({
           ))}
         </div>
 
-        <div className="pv-scroll-x mt-2 flex gap-2 pb-0.5">
+        <div className="mt-2 grid grid-cols-2 gap-2 max-[359px]:grid-cols-1 sm:flex sm:flex-wrap sm:items-center">
           <select
             value={type}
             onChange={(event) => setType(event.target.value)}
-            className="pv-select h-9 shrink-0 px-3 text-[11px]"
+            className="pv-select h-9 w-full min-w-0 pl-3 text-[11px] sm:w-auto"
             aria-label="Filtrer par type"
           >
             <option value="">Tous les types</option>
@@ -335,7 +335,7 @@ export function CollectionBrowser({
           <select
             value={rarity}
             onChange={(event) => setRarity(event.target.value)}
-            className="pv-select h-9 shrink-0 px-3 text-[11px]"
+            className="pv-select h-9 w-full min-w-0 pl-3 text-[11px] sm:w-auto"
             aria-label="Filtrer par rareté"
           >
             <option value="">Toutes raretés</option>
@@ -348,7 +348,7 @@ export function CollectionBrowser({
           <select
             value={setId}
             onChange={(event) => setSetId(event.target.value)}
-            className="pv-select h-9 shrink-0 px-3 text-[11px]"
+            className="pv-select h-9 w-full min-w-0 pl-3 text-[11px] sm:w-auto"
             aria-label="Filtrer par série"
           >
             <option value="">Toutes les séries</option>
@@ -361,7 +361,7 @@ export function CollectionBrowser({
           <select
             value={variant}
             onChange={(event) => setVariant(event.target.value)}
-            className="pv-select h-9 shrink-0 px-3 text-[11px]"
+            className="pv-select col-span-2 h-9 w-full min-w-0 pl-3 text-[11px] max-[359px]:col-span-1 sm:col-span-1 sm:w-auto"
             aria-label="Filtrer par variante"
           >
             <option value="">Toutes variantes</option>

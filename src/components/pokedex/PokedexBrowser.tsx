@@ -120,8 +120,8 @@ export function PokedexBrowser({
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Rechercher un Pokémon ou un numéro…"
-              className="pv-input h-11 pl-10 pr-9 text-sm"
+              placeholder="Rechercher un Pokémon…"
+              className="pv-input pv-input-search h-11 text-sm"
               aria-label="Rechercher dans le Pokédex"
             />
             {query ? (

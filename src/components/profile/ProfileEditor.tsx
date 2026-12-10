@@ -107,7 +107,7 @@ export function ProfileEditor({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <section className="pv-glass rounded-3xl p-5">
         <div className="flex items-center gap-2">
           <Palette size={16} className="text-violet-300" />

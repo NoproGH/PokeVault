@@ -327,6 +327,21 @@ body {
 }
 
 /*
+ * Champs avec icône interne (loupe, œil…). `.pv-input` fixe son `padding` dans
+ * une règle non layerisée, qui l'emporte sur les utilitaires `pl-*`/`pr-*` de
+ * Tailwind. On pose donc les décalages ici, avec une spécificité supérieure,
+ * pour que le texte ne passe pas sous l'icône.
+ */
+.pv-input.pv-input-search {
+  padding-left: 2.5rem;
+  padding-right: 2.25rem;
+}
+
+.pv-input.pv-input-action {
+  padding-right: 2.75rem;
+}
+
+/*
  * Listes déroulantes. Sans style, le `<select>` natif hérite d'un texte blanc
  * sur le fond blanc du menu système (Windows/Chrome). On force donc un fond
  * sombre, un texte clair et `color-scheme: dark` pour le popup natif.
@@ -1581,10 +1596,11 @@ body {
   }
 }
 
-/* Empêche le zoom iOS sur les champs */
+/* Empêche le zoom iOS sur les champs de saisie. Les `<select>` en sont exclus :
+   leur texte est rendu par le picker natif et le forcer à 16 px casse la mise
+   en page compacte des filtres (texte tronqué dans les grilles 2 colonnes). */
 @media (max-width: 767px) {
   input,
-  select,
   textarea {
     font-size: 16px !important;
   }
