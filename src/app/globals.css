@@ -1621,6 +1621,28 @@ body {
    certains postes gérés forcent `prefers-reduced-motion` et coupaient
    alors toute la cérémonie d'ouverture. */
 
+/*
+ * Allègement des cartes sur mobile / tactile.
+ *
+ * Les raretés premium cumulent plusieurs animations continues (reflet
+ * métallique, poussière d'étoiles, liseré conique animé, aura pulsée, rayons
+ * tournants) à l'intérieur d'une carte qui est elle-même retournée en 3D. Sur
+ * mobile, le compositeur GPU décroche et l'écran clignote pendant la
+ * révélation. On conserve tous les dégradés (l'identité visuelle reste
+ * identique) mais on fige ces animations.
+ */
+@media (max-width: 1023px), (hover: none) {
+  .pv-holo,
+  .pv-card-foil,
+  .pv-card-stars,
+  .pv-card-premium::after,
+  .pv-card-mythic::before,
+  .pv-card-fullart .pv-card-art::before,
+  .pv-card-shiny .pv-card-art::before {
+    animation: none;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Cadres d'avatar premium                                             */
 /* ------------------------------------------------------------------ */

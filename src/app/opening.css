@@ -316,6 +316,10 @@
 
 .pv-preserve-3d {
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  /* Force une couche composée stable : sans cela, certains GPU Android
+     repeignent la carte pendant le retournement et l'écran clignote. */
+  will-change: transform;
 }
 
 .pv-backface {
@@ -2398,6 +2402,21 @@
 
   .pv-reveal-side-info {
     padding: 0.75rem;
+  }
+}
+
+/*
+ * Sur mobile / tactile, les grands rayons coniques floutés qui tournent en
+ * boucle derrière la carte saturent le compositeur GPU et provoquent des
+ * clignotements pendant la révélation des cartes rares. On garde le halo fixe,
+ * le flash, les anneaux et les particules (animations ponctuelles) mais on
+ * fige la rotation et l'aura flottante des cartes secrètes.
+ */
+@media (max-width: 1023px), (hover: none) {
+  .pv-fx-rays,
+  .pv-rare-gold-rays,
+  .pv-reveal-order-7 {
+    animation: none;
   }
 }
 
