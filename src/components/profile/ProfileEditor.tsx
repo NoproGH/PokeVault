@@ -19,7 +19,7 @@ import {
 import { AVATAR_CHOICES, avatarSprite, cn } from "@/lib/ui";
 import { formatCoins } from "@/lib/coins";
 import { applyReducedMotion } from "@/lib/motion";
-import { applyHapticsPreference } from "@/lib/haptics";
+import { applyHapticsPreference, testHaptic } from "@/lib/haptics";
 import { SHOP_ITEMS, frameClass, titleLabel } from "@/lib/shop";
 import { useToast } from "@/components/ui/Toast";
 
@@ -102,6 +102,31 @@ export function ProfileEditor({
     } finally {
       setBusy(false);
     }
+  }
+
+  function testVibrations() {
+    const result = testHaptic();
+    if (!result.supported) {
+      toast(
+        "Ce navigateur ne gère pas les vibrations",
+        "error",
+        "Safari sur iPhone ne l'implémente pas. Sur Android, utilisez Chrome ou Samsung Internet.",
+      );
+      return;
+    }
+    if (!result.sent) {
+      toast(
+        "Vibration refusée par le téléphone",
+        "error",
+        "Touchez d'abord la page puis réessayez. Vérifiez aussi le mode silencieux et « Ne pas déranger ».",
+      );
+      return;
+    }
+    toast(
+      "Vibration envoyée",
+      "success",
+      "Si rien ne vibre : mode silencieux actif, retour tactile coupé, ou intensité de vibration à zéro dans les réglages Android.",
+    );
   }
 
   async function logout() {
@@ -319,6 +344,14 @@ export function ProfileEditor({
               {haptics ? <Check size={14} className="text-emerald-300" /> : null}
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={testVibrations}
+            className="pv-btn pv-btn-ghost h-9 w-full text-[11px] sm:w-auto sm:px-4"
+          >
+            <Vibrate size={13} /> Tester les vibrations
+          </button>
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button

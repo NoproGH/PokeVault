@@ -3,7 +3,7 @@
 /**
  * Retour haptique.
  *
- * L'API Vibration n'existe qu'en contexte sécurisé et Chrome/Android ignore tout
+ * L'API Vibration n'existe qu'en contexte sécurisé et Chrome/Android refuse tout
  * appel tant que l'utilisateur n'a pas touché la page (activation « sticky »).
  * On centralise donc les motifs ici : les composants appellent `haptic()`, qui
  * ne fait rien (sans erreur) sur les navigateurs ou appareils non compatibles,
@@ -13,23 +13,26 @@
 const STORAGE_KEY = "pv_haptics";
 
 /**
- * Motifs calibrés pour les moteurs Android : sous ~10 ms, la vibration est
- * souvent trop faible pour être perçue, et au-delà de ~80 ms elle devient
- * envahissante sur un simple appui.
+ * Motifs calibrés pour les moteurs Android. Chromium tronque les impulsions
+ * mais n'ajuste pas leur intensité : en dessous de ~15 ms, beaucoup de moteurs
+ * (dont les moteurs linéaires Samsung) ne produisent qu'un bredouillement
+ * inaudible. On reste donc sur des impulsions franches mais courtes.
  */
 export const HAPTIC = {
   /** Appui courant (bouton, lien, carte). */
-  tick: 12,
+  tick: 16,
   /** Action validée (déchirure terminée, carte suivante). */
-  tap: 18,
+  tap: 30,
   /** Carte rare révélée. */
-  reveal: [22, 26, 40] as number[],
+  reveal: [35, 40, 55] as number[],
   /** Carte très rare révélée. */
-  revealRare: [26, 34, 56] as number[],
+  revealRare: [45, 45, 75] as number[],
   /** Carte mythique révélée. */
-  revealMythic: [30, 34, 70] as number[],
+  revealMythic: [55, 45, 100] as number[],
   /** Collection complétée / fin de série. */
-  reward: [18, 24, 18] as number[],
+  reward: [30, 35, 30] as number[],
+  /** Motif long du bouton de test : impossible à confondre avec un appui. */
+  test: [70, 90, 70, 90, 160] as number[],
 } as const;
 
 let enabled = true;
@@ -54,8 +57,19 @@ export function applyHapticsPreference(value: boolean) {
   }
 }
 
+export function hapticsEnabled(): boolean {
+  return enabled;
+}
+
 export function hapticsSupported(): boolean {
   return typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
+}
+
+/** Chrome n'honore la vibration qu'après une première interaction. */
+export function hasUserActivation(): boolean {
+  if (typeof navigator === "undefined") return false;
+  if (!navigator.userActivation) return true; // API absente : on tente quand même
+  return navigator.userActivation.hasBeenActive;
 }
 
 /**
@@ -66,9 +80,34 @@ export function haptic(pattern: number | readonly number[]): boolean {
   if (!enabled || typeof navigator === "undefined") return false;
   if (typeof navigator.vibrate !== "function") return false;
   if (typeof document !== "undefined" && document.visibilityState !== "visible") return false;
+  if (!hasUserActivation()) return false;
   try {
     return navigator.vibrate(pattern as number | number[]);
   } catch {
     return false;
   }
+}
+
+/**
+ * Diagnostic utilisé par le bouton « Tester » du profil : distingue une API
+ * absente, un appel bloqué faute d'activation, et un appel accepté par le
+ * navigateur (mais potentiellement muet à cause du mode silencieux).
+ */
+export function testHaptic(): {
+  supported: boolean;
+  activated: boolean;
+  sent: boolean;
+} {
+  const supported = hapticsSupported();
+  const activated = hasUserActivation();
+  if (!supported || !activated) return { supported, activated, sent: false };
+  let sent = false;
+  try {
+    // Test volontairement indépendant de la préférence : on veut savoir si le
+    // téléphone accepte la vibration, même si l'utilisateur l'a désactivée.
+    sent = navigator.vibrate(HAPTIC.test as unknown as number[]);
+  } catch {
+    sent = false;
+  }
+  return { supported, activated, sent };
 }
