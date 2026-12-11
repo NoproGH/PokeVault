@@ -125,7 +125,7 @@ export function ProfileEditor({
     toast(
       "Vibration envoyée",
       "success",
-      "Si rien ne vibre : mode silencieux actif, retour tactile coupé, ou intensité de vibration à zéro dans les réglages Android.",
+      "Android ne vibre que si le téléphone est en mode vibreur ou sonnerie : en silencieux, la vibration web est coupée par le système.",
     );
   }
 
@@ -338,7 +338,7 @@ export function ProfileEditor({
               <span className="flex-1">
                 <span className="block text-xs font-semibold text-white">Vibrations</span>
                 <span className="mt-0.5 block text-[10px] text-mist-500">
-                  Retour haptique sur mobile
+                  Retour haptique (mode vibreur requis)
                 </span>
               </span>
               {haptics ? <Check size={14} className="text-emerald-300" /> : null}

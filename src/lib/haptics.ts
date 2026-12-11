@@ -21,6 +21,8 @@ const STORAGE_KEY = "pv_haptics";
 export const HAPTIC = {
   /** Appui courant (bouton, lien, carte). */
   tick: 16,
+  /** Déchirure en cours : impulsion courte réémise pendant le glissement. */
+  tear: 20,
   /** Action validée (déchirure terminée, carte suivante). */
   tap: 30,
   /** Carte rare révélée. */
@@ -63,6 +65,19 @@ export function hapticsEnabled(): boolean {
 
 export function hapticsSupported(): boolean {
   return typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
+}
+
+/**
+ * Interrompt une vibration en cours. Utile pour les motifs longs qui suivent un
+ * geste (déchirure) : on ne veut pas qu'ils continuent après le relâchement.
+ */
+export function stopHaptic(): boolean {
+  if (typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return false;
+  try {
+    return navigator.vibrate(0);
+  } catch {
+    return false;
+  }
 }
 
 /** Chrome n'honore la vibration qu'après une première interaction. */

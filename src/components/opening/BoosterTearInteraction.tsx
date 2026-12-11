@@ -4,11 +4,14 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Scissors } from "lucide-react";
 import type { SetSummary } from "@/lib/queries";
 import { cn } from "@/lib/ui";
+import { haptic, HAPTIC, stopHaptic } from "@/lib/haptics";
 import type { Orientation } from "./openingMachine";
 import { Booster3D } from "./Booster3D";
 
 const MAX_CUT = 190;
 const THRESHOLD = 0.65;
+/** Cadence du retour haptique pendant la découpe (ms entre deux impulsions). */
+const RUMBLE_INTERVAL = 45;
 
 /**
  * Étape 3 : découpe horizontale du haut de l'enveloppe, de gauche à droite.
@@ -33,6 +36,7 @@ export function BoosterTearInteraction({
   const tornRef = useRef(false);
   const pulledRef = useRef(false);
   const timerRef = useRef<number | null>(null);
+  const rumbleRef = useRef(0);
   const [progress, setProgress] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [settling, setSettling] = useState(false);
@@ -41,6 +45,7 @@ export function BoosterTearInteraction({
   useEffect(() => {
     return () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
+      stopHaptic();
     };
   }, []);
 
@@ -63,6 +68,9 @@ export function BoosterTearInteraction({
     setSettling(false);
     setTorn(true);
     updateProgress(1);
+    // Confirmation immédiate, dans le geste : la vibration suivante (ouverture
+    // des cartes) arrive bien plus tard.
+    haptic(HAPTIC.reveal);
     schedule(onComplete, reduced ? 0 : 620);
   }
 
@@ -88,6 +96,14 @@ export function BoosterTearInteraction({
       pulledRef.current = true;
       onPull();
     }
+    // Retour haptique continu : une impulsion courte réémise tant que le doigt
+    // progresse, ce qui donne une vibration qui dure tout le glissement sans
+    // dépendre d'un motif long qu'il faudrait interrompre à la fin.
+    const now = performance.now();
+    if (progressRef.current > 0 && now - rumbleRef.current >= RUMBLE_INTERVAL) {
+      rumbleRef.current = now;
+      haptic(HAPTIC.tear);
+    }
   }
 
   function release() {
@@ -95,10 +111,12 @@ export function BoosterTearInteraction({
     if (!startRef.current) return;
     startRef.current = null;
     setDragging(false);
+    rumbleRef.current = 0;
     if (progressRef.current >= THRESHOLD) {
       complete();
       return;
     }
+    stopHaptic();
     setSettling(true);
     updateProgress(0);
     schedule(() => setSettling(false), 460);

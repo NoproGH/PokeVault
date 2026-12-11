@@ -127,7 +127,8 @@ export function OpeningExperience({
 
   function handleTearPull() {
     playTone("tear");
-    vibrate(HAPTIC.tick);
+    // La vibration de découpe est gérée au fil du geste dans
+    // BoosterTearInteraction : inutile d'ajouter une impulsion ici.
   }
 
   const handleExtractionDone = useCallback(() => {
