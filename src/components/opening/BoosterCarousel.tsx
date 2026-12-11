@@ -105,9 +105,6 @@ export function BoosterCarousel({
       }}
       style={{ touchAction: "pan-y" }}
     >
-      <div className="pv-carousel-edge pv-carousel-edge-left" aria-hidden />
-      <div className="pv-carousel-edge pv-carousel-edge-right" aria-hidden />
-
       <div className="pv-carousel-track">
         {sets.map((item, i) => {
           const offset = i - index;
