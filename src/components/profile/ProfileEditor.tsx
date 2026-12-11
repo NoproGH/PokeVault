@@ -10,6 +10,8 @@ import {
   Save,
   ShieldCheck,
   Sparkles,
+  Vibrate,
+  VibrateOff,
   Volume2,
   VolumeX,
   Zap,
@@ -17,12 +19,14 @@ import {
 import { AVATAR_CHOICES, avatarSprite, cn } from "@/lib/ui";
 import { formatCoins } from "@/lib/coins";
 import { applyReducedMotion } from "@/lib/motion";
+import { applyHapticsPreference } from "@/lib/haptics";
 import { SHOP_ITEMS, frameClass, titleLabel } from "@/lib/shop";
 import { useToast } from "@/components/ui/Toast";
 
 type ProfileSettings = {
   reduceMotion: boolean;
   sound: boolean;
+  haptics: boolean;
   frame: string | null;
   title: string | null;
 };
@@ -47,6 +51,7 @@ export function ProfileEditor({
   const [title, setTitle] = useState<string | null>(initial.settings.title);
   const [reduceMotion, setReduceMotion] = useState(initial.settings.reduceMotion);
   const [sound, setSound] = useState(initial.settings.sound);
+  const [haptics, setHaptics] = useState(initial.settings.haptics);
   const [busy, setBusy] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -59,6 +64,10 @@ export function ProfileEditor({
     window.localStorage.setItem("pv_sound", sound ? "1" : "0");
   }, [sound]);
 
+  useEffect(() => {
+    applyHapticsPreference(haptics);
+  }, [haptics]);
+
   const frames = SHOP_ITEMS.filter((item) => item.kind === "frame" && unlocked.includes(item.id));
   const titles = SHOP_ITEMS.filter((item) => item.kind === "title" && unlocked.includes(item.id));
 
@@ -68,7 +77,8 @@ export function ProfileEditor({
     frame !== initial.settings.frame ||
     title !== initial.settings.title ||
     reduceMotion !== initial.settings.reduceMotion ||
-    sound !== initial.settings.sound;
+    sound !== initial.settings.sound ||
+    haptics !== initial.settings.haptics;
 
   async function save() {
     if (busy) return;
@@ -80,7 +90,7 @@ export function ProfileEditor({
         body: JSON.stringify({
           username: username.trim(),
           avatar,
-          settings: { reduceMotion, sound, frame, title },
+          settings: { reduceMotion, sound, haptics, frame, title },
         }),
       });
       const data = await res.json();
@@ -283,6 +293,30 @@ export function ProfileEditor({
                 </span>
               </span>
               {sound ? <Check size={14} className="text-violet-300" /> : null}
+            </button>
+            <button
+              type="button"
+              onClick={() => setHaptics((value) => !value)}
+              className={cn(
+                "flex items-center gap-2.5 rounded-2xl border px-3.5 py-3 text-left transition",
+                haptics
+                  ? "border-emerald-300/40 bg-emerald-400/10"
+                  : "border-white/[0.07] bg-white/[0.025] hover:border-white/15",
+              )}
+              aria-pressed={haptics}
+            >
+              {haptics ? (
+                <Vibrate size={16} className="text-emerald-300" />
+              ) : (
+                <VibrateOff size={16} className="text-mist-500" />
+              )}
+              <span className="flex-1">
+                <span className="block text-xs font-semibold text-white">Vibrations</span>
+                <span className="mt-0.5 block text-[10px] text-mist-500">
+                  Retour haptique sur mobile
+                </span>
+              </span>
+              {haptics ? <Check size={14} className="text-emerald-300" /> : null}
             </button>
           </div>
 

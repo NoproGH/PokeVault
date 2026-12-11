@@ -25,6 +25,7 @@ import { getDailyStatus } from "@/lib/game/economy";
 import { readShopSettings, titleLabel } from "@/lib/shop";
 import { levelProgress } from "@/lib/level";
 import { ProfileEditor } from "@/components/profile/ProfileEditor";
+import { InstallApp } from "@/components/ui/InstallApp";
 import { PokemonCard } from "@/components/PokemonCard";
 import { ProgressBar } from "@/components/ui/Progress";
 import { Pokecoin } from "@/components/ui/Pokecoin";
@@ -156,6 +157,7 @@ export default async function ProfilePage() {
             settings: {
               reduceMotion: Boolean(user.settings.reduceMotion),
               sound: Boolean(user.settings.sound),
+              haptics: user.settings.haptics !== false,
               frame: shop.frame,
               title: shop.title,
             },
@@ -165,6 +167,8 @@ export default async function ProfilePage() {
         />
 
         <div className="min-w-0 space-y-5">
+          <InstallApp />
+
           {favorite ? (
             <section className="pv-glass rounded-3xl p-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-mist-500">

@@ -16,6 +16,7 @@ const schema = z.object({
     .object({
       reduceMotion: z.boolean().optional(),
       sound: z.boolean().optional(),
+      haptics: z.boolean().optional(),
       frame: z.string().max(60).nullable().optional(),
       title: z.string().max(60).nullable().optional(),
     })

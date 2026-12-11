@@ -3,6 +3,7 @@ import { Outfit, Sora } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/Toast";
 import { ServiceWorkerRegister } from "@/components/ui/ServiceWorkerRegister";
+import { HapticFeedback } from "@/components/ui/HapticFeedback";
 import { getCurrentUser } from "@/lib/auth";
 
 const sora = Sora({
@@ -69,6 +70,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </div>
         <div className="pv-grid-lines" aria-hidden />
         <ToastProvider>{children}</ToastProvider>
+        <HapticFeedback />
         <ServiceWorkerRegister />
       </body>
     </html>

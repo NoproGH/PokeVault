@@ -11,9 +11,15 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "Ouvrez des boosters, découvrez des cartes holographiques et complétez votre Pokédex.",
     lang: "fr",
+    // `id` explicite : évite que l'identité de la PWA change (et casse une
+    // installation existante) si `start_url` évolue.
+    id: "/",
     start_url: "/",
     scope: "/",
     display: "standalone",
+    // Une app de collection se joue au pouce : on la verrouille en portrait
+    // sur mobile, le bureau ignorant cette préférence.
+    orientation: "portrait",
     background_color: "#04060d",
     theme_color: "#04060d",
     categories: ["games", "entertainment"],

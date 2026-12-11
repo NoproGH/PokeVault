@@ -21,14 +21,10 @@ import { toneForRarity, useOpeningAudio } from "./useOpeningAudio";
 import { useOpeningPreferences } from "./useOpeningPreferences";
 import { usePackOpener } from "./usePackOpener";
 import { initialOpeningState, openingReducer, type Orientation } from "./openingMachine";
+import { haptic, HAPTIC } from "@/lib/haptics";
 
 function vibrate(pattern: number | number[]) {
-  if (typeof navigator === "undefined" || !("vibrate" in navigator)) return;
-  try {
-    navigator.vibrate(pattern);
-  } catch {
-    /* vibration optionnelle */
-  }
+  haptic(pattern);
 }
 
 /**
@@ -124,19 +120,20 @@ export function OpeningExperience({
   }
 
   function handleTearComplete() {
-    vibrate(32);
+    vibrate(HAPTIC.tap);
     dispatch({ type: "TEAR_COMPLETE" });
     void runOpenPack(false);
   }
 
   function handleTearPull() {
     playTone("tear");
-    vibrate(12);
+    vibrate(HAPTIC.tick);
   }
 
   const handleExtractionDone = useCallback(() => {
     dispatch({ type: "EXTRACTION_DONE" });
     playTone("open");
+    vibrate(HAPTIC.tap);
   }, [playTone]);
 
   function handleReveal() {
@@ -144,7 +141,10 @@ export function OpeningExperience({
     dispatch({ type: "REVEAL_CARD" });
     const order = RARITY_META[currentCard.rarity].order;
     playTone(toneForRarity(currentCard.rarity));
-    if (order >= 3) vibrate(order >= 6 ? [26, 34, 60] : order >= 5 ? [22, 26, 46] : 20);
+    if (order >= 6) vibrate(HAPTIC.revealMythic);
+    else if (order >= 4) vibrate(HAPTIC.revealRare);
+    else if (order >= 3) vibrate(HAPTIC.reveal);
+    else vibrate(HAPTIC.tick);
   }
 
   function handleNext() {
@@ -152,9 +152,10 @@ export function OpeningExperience({
     dispatch({ type: "NEXT_CARD" });
     if (isLast) {
       playTone("collect");
-      vibrate([18, 24, 18]);
+      vibrate(HAPTIC.reward);
     } else {
       playTone("flip");
+      vibrate(HAPTIC.tick);
     }
   }
 
@@ -164,7 +165,7 @@ export function OpeningExperience({
     const best = getBestCard(state.cards);
     dispatch({ type: "REVEAL_ALL" });
     if (best) playTone(toneForRarity(best.rarity));
-    vibrate([14, 18, 14]);
+    vibrate(HAPTIC.reward);
   }
 
   const handleTransferDone = useCallback(() => {

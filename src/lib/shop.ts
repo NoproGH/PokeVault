@@ -95,6 +95,7 @@ export type ShopSettings = {
   title?: string | null;
   reduceMotion?: boolean;
   sound?: boolean;
+  haptics?: boolean;
 };
 
 export function readShopSettings(settings: Record<string, unknown>): Required<
