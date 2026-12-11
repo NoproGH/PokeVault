@@ -856,15 +856,14 @@
   cursor: grabbing;
 }
 
-.pv-carousel-track {
+.pv-carousel-fade {
   position: absolute;
-  inset: 0 0 34px;
-  transform-style: preserve-3d;
   /*
-   * Fondu latéral du carrousel. On masque le contenu lui-même au lieu de
-   * peindre un dégradé sombre par-dessus : ce voile créait un rectangle noir
-   * aux bords nets qui se voyait sur le fond étoilé, sur PC comme sur mobile.
+   * Zone de masque volontairement plus haute que la piste : les boosters
+   * débordent au-dessus et en dessous (le booster actif est plus grand que la
+   * piste). Un masque calé sur la seule piste coupait le haut du booster.
    */
+  inset: -70px 0 -40px;
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0%,
@@ -883,6 +882,17 @@
   mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
+}
+
+.pv-carousel-track {
+  position: absolute;
+  inset: 70px 0 74px;
+  /*
+   * Pas de `transform-style: preserve-3d` ici : combiné au masque du parent,
+   * Chromium rognait le booster actif à la boîte de la piste (haut coupé).
+   * Les éléments du carrousel n'utilisent que des transformations 2D.
+   */
+  transform-style: flat;
 }
 
 .pv-carousel-item {
