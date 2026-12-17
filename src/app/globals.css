@@ -407,6 +407,7 @@ body {
 .pv-card {
   --frame: linear-gradient(160deg, #8b98b5, #2b3348 45%, #aab6d0);
   --glow: rgba(148, 163, 184, 0.25);
+  --rarity-color: #cbd5e1;
   --holo-opacity: 0.14;
   --mx: 50%;
   --my: 40%;
@@ -443,6 +444,7 @@ body {
 
 .pv-card-body {
   position: relative;
+  z-index: 0;
   height: 100%;
   width: 100%;
   border-radius: 6.1cqw;
@@ -455,46 +457,31 @@ body {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
-.pv-card-art {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  margin: 0 2.2cqw;
-  border-radius: 4.6cqw;
-  overflow: hidden;
-  background:
-    radial-gradient(80% 60% at 50% 20%, color-mix(in srgb, var(--type-a, #64748b) 55%, transparent), transparent 70%),
-    linear-gradient(160deg, #1b2438, #0a0f1c);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pv-card-art img {
-  width: 96%;
-  height: 96%;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) saturate(1.08);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) {
-  .pv-card-interactive:hover .pv-card-art img {
-    transform: scale(1.06) translateY(-2%);
-  }
-}
+/* ------------------------------------------------------------------ */
+/* En-tête, pied et textes communs                                     */
+/* ------------------------------------------------------------------ */
 
 .pv-card-header {
+  position: relative;
+  z-index: 6;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2cqw;
-  padding: 2.6cqw 3cqw 1.6cqw;
+  padding: 2.8cqw 3.2cqw 1.6cqw;
+}
+
+.pv-card-title {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  min-width: 0;
+  flex: 1;
 }
 
 .pv-card-name {
   font-family: var(--font-display);
-  font-size: 6.1cqw;
+  font-size: 5.9cqw;
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.01em;
@@ -505,8 +492,15 @@ body {
   text-overflow: ellipsis;
 }
 
+.pv-card-vitals {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  flex-shrink: 0;
+}
+
 .pv-card-dex {
-  font-size: 3.9cqw;
+  font-size: 3.7cqw;
   font-weight: 600;
   color: rgba(226, 232, 248, 0.6);
   font-variant-numeric: tabular-nums;
@@ -514,30 +508,42 @@ body {
 }
 
 .pv-card-footer {
-  padding: 1.8cqw 3cqw 2.6cqw;
+  position: relative;
+  z-index: 6;
+  padding: 1.8cqw 3.2cqw 2.8cqw;
   display: flex;
   flex-direction: column;
   gap: 1.6cqw;
 }
 
+.pv-card-tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4cqw;
+}
+
 .pv-card-types {
   display: flex;
+  align-items: center;
   gap: 1.2cqw;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .pv-type-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.6cqw;
+  gap: 1cqw;
   border-radius: 9999px;
   padding: 0.9cqw 2cqw;
-  font-size: 3.5cqw;
-  font-weight: 600;
+  font-size: 3.4cqw;
+  font-weight: 700;
   line-height: 1;
-  color: #0a0d16;
+  color: #08101a;
   background: var(--type-a, #cbd5e1);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
 }
 
 .pv-card-meta {
@@ -545,107 +551,433 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1.5cqw;
-  font-size: 3.3cqw;
-  color: rgba(226, 232, 248, 0.55);
+  font-size: 3.2cqw;
+  color: rgba(226, 232, 248, 0.6);
   font-variant-numeric: tabular-nums;
 }
 
 .pv-card-rarity {
-  font-size: 3.4cqw;
+  font-size: 3.2cqw;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--rarity-color, #cbd5e1);
+  white-space: nowrap;
 }
 
-/* Full art — dès les doubles rares, l'illustration occupe la carte. */
+.pv-card-number {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ */
+/* Carte classique (commune / peu commune / verrouillée)               */
+/* ------------------------------------------------------------------ */
+
+.pv-card-art {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 2.2cqw;
+  border-radius: 4.6cqw;
+  overflow: hidden;
+  background:
+    radial-gradient(82% 62% at 50% 24%, color-mix(in srgb, var(--type-a, #64748b) 58%, transparent), transparent 70%),
+    radial-gradient(90% 60% at 50% 104%, color-mix(in srgb, var(--type-a, #64748b) 22%, transparent), transparent 70%),
+    linear-gradient(160deg, #1b2438, #0a0f1c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+/* Halos doux derrière le Pokémon (jamais devant, jamais hors cadre). */
+.pv-card-art::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    conic-gradient(
+      from 190deg at 50% 46%,
+      transparent 0deg,
+      color-mix(in srgb, var(--type-a, #64748b) 26%, transparent) 22deg,
+      transparent 52deg,
+      transparent 110deg,
+      color-mix(in srgb, #ffffff 12%, transparent) 140deg,
+      transparent 176deg,
+      transparent 240deg,
+      color-mix(in srgb, var(--type-a, #64748b) 18%, transparent) 276deg,
+      transparent 312deg
+    );
+  opacity: 0.55;
+}
+
+.pv-card-art-frame {
+  position: absolute;
+  inset: 2.4cqw;
+  z-index: 2;
+  border-radius: 3.4cqw;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.pv-card-art-img {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) saturate(1.08);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .pv-card-interactive:hover .pv-card-art-img {
+    transform: scale(1.05) translateY(-2%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Full art — dès « Rare », la scène occupe toute la carte             */
+/* ------------------------------------------------------------------ */
+
 .pv-card-fullart {
   padding: 1.1cqw;
 }
 
-.pv-card-fullart .pv-card-art {
+.pv-card-fullart .pv-card-body {
+  display: block;
+  border-radius: 6.6cqw;
+  background: #05070f;
+}
+
+/* Scène peinte (SVG) : décor derrière le Pokémon, premier plan devant. */
+.pv-card-scene {
   position: absolute;
-  inset: 1.1cqw;
-  margin: 0;
-  border-radius: 6.5cqw;
+  inset: 0;
   overflow: hidden;
-  background:
-    radial-gradient(85% 62% at 50% 32%, color-mix(in srgb, var(--rarity-color, #c4b5fd) 34%, transparent), transparent 72%),
-    radial-gradient(95% 70% at 50% 108%, color-mix(in srgb, var(--type-a, #64748b) 42%, transparent), transparent 74%),
-    linear-gradient(165deg, #1a2036 0%, #090c16 58%, #0d1322 100%);
+  pointer-events: none;
 }
 
-/* Halos et rayons doux derrière le Pokémon (jamais devant, jamais hors cadre). */
-.pv-card-fullart .pv-card-art::before {
-  content: "";
+.pv-card-scene-back {
+  z-index: 0;
+}
+
+.pv-card-scene-front {
+  z-index: 2;
+}
+
+.pv-scene-svg {
   position: absolute;
-  inset: -18%;
-  background:
-    conic-gradient(
-      from 195deg at 50% 46%,
-      transparent 0deg,
-      color-mix(in srgb, var(--rarity-color, #c4b5fd) 30%, transparent) 16deg,
-      transparent 38deg,
-      transparent 74deg,
-      color-mix(in srgb, var(--type-a, #64748b) 26%, transparent) 92deg,
-      transparent 116deg,
-      transparent 168deg,
-      color-mix(in srgb, var(--rarity-color, #c4b5fd) 20%, transparent) 188deg,
-      transparent 212deg
-    );
-  filter: blur(10px);
-  opacity: 0.5;
-  animation: pv-fullart-rays 22s linear infinite;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.pv-card-fullart .pv-card-art img {
+.pv-scene-mood {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+.pv-mood-day {
+  background: linear-gradient(180deg, rgba(255, 246, 222, 0.22), transparent 44%, rgba(4, 10, 20, 0.14));
+}
+
+.pv-mood-golden {
+  background: linear-gradient(180deg, rgba(255, 199, 102, 0.34), rgba(255, 130, 48, 0.1) 45%, rgba(48, 20, 6, 0.34));
+}
+
+.pv-mood-dusk {
+  background: linear-gradient(180deg, rgba(126, 74, 190, 0.36), transparent 44%, rgba(255, 116, 64, 0.2) 74%, rgba(10, 5, 20, 0.32));
+}
+
+.pv-mood-night {
+  background:
+    radial-gradient(120% 82% at 50% 34%, transparent 42%, rgba(5, 8, 24, 0.5) 100%),
+    linear-gradient(180deg, rgba(24, 36, 96, 0.3), transparent 52%, rgba(2, 5, 16, 0.4));
+}
+
+.pv-mood-celestial {
+  background:
+    radial-gradient(120% 72% at 18% 10%, rgba(103, 232, 249, 0.34), transparent 56%),
+    radial-gradient(110% 72% at 86% 18%, rgba(244, 114, 182, 0.28), transparent 56%),
+    linear-gradient(180deg, rgba(167, 139, 250, 0.2), transparent 50%, rgba(6, 10, 28, 0.28));
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  animation: pv-mood-breathe 7s ease-in-out infinite alternate;
+}
+
+.pv-mood-gold {
+  background:
+    radial-gradient(120% 72% at 50% 0%, rgba(255, 232, 150, 0.5), transparent 56%),
+    linear-gradient(180deg, rgba(251, 191, 36, 0.26), transparent 42%, rgba(120, 53, 15, 0.32));
+  animation: pv-mood-breathe 6s ease-in-out infinite alternate;
+}
+
+@keyframes pv-mood-breathe {
+  from {
+    opacity: 0.66;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+.pv-scene-particle {
+  animation-name: pv-scene-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes pv-scene-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* Pokémon intégré à la scène. */
+.pv-card-creature {
+  position: absolute;
+  left: calc(50% + var(--poke-x, 0%));
+  top: calc(45.5% + var(--poke-y, 0%));
+  width: var(--poke-w, 90%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(var(--poke-rot, 0deg)) scale(var(--poke-scale, 1));
+  transform-origin: 50% 58%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pv-card-creature-shadow {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  bottom: 5%;
+  height: 12%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(2, 4, 10, 0.66) 0%, rgba(2, 4, 10, 0.32) 46%, transparent 72%);
+}
+
+.pv-card-creature-img {
   position: relative;
   z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center 56%;
-  opacity: 1;
-  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55)) saturate(1.1) contrast(1.04);
+  filter:
+    drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 14px color-mix(in srgb, var(--scene-glow, #ffffff) 32%, transparent))
+    saturate(1.1)
+    contrast(1.04);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.pv-card-fullart .pv-card-art::after {
-  content: "";
+@media (hover: hover) {
+  .pv-card-interactive:hover .pv-card-creature-img {
+    transform: scale(1.045) translateY(-1.4%);
+  }
+}
+
+/* Voile de profondeur : vignettage + lisibilité des textes. */
+.pv-card-shade {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  background: linear-gradient(
-    180deg,
-    rgba(4, 6, 13, 0.74) 0%,
-    rgba(4, 6, 13, 0.18) 22%,
-    transparent 40%,
-    transparent 55%,
-    rgba(4, 6, 13, 0.55) 76%,
-    rgba(4, 6, 13, 0.95) 92%
-  );
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 42%, transparent 46%, rgba(3, 5, 12, 0.42) 100%),
+    linear-gradient(
+      180deg,
+      rgba(3, 5, 12, 0.34) 0%,
+      rgba(3, 5, 12, 0.08) 18%,
+      transparent 38%,
+      transparent 58%,
+      rgba(3, 5, 12, 0.5) 78%,
+      rgba(3, 5, 12, 0.9) 100%
+    );
 }
 
-.pv-card-fullart .pv-card-header,
-.pv-card-fullart .pv-card-footer {
-  position: relative;
-  z-index: 5;
-}
-
+/* En-tête full art : nom + stade à gauche, PV + orbe d'énergie à droite. */
 .pv-card-fullart .pv-card-header {
-  margin-top: 0;
-  padding: 3.8cqw 4.4cqw 1.4cqw;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  align-items: flex-start;
+  padding: 3.8cqw 4.4cqw 5.6cqw;
+  background: linear-gradient(180deg, rgba(4, 7, 14, 0.8) 0%, rgba(4, 7, 14, 0.42) 54%, transparent 100%);
 }
 
+.pv-card-fullart .pv-card-title {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1cqw;
+}
+
+.pv-card-fullart .pv-card-name {
+  font-size: 6.4cqw;
+  letter-spacing: -0.015em;
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.78),
+    0 0 18px color-mix(in srgb, var(--scene-glow, #ffffff) 32%, transparent);
+}
+
+.pv-card-stage {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8cqw 1.9cqw;
+  border-radius: 9999px;
+  font-size: 2.7cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(240, 247, 255, 0.92);
+  background: rgba(4, 8, 16, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.pv-card-fullart .pv-card-vitals {
+  gap: 1.6cqw;
+  padding-top: 0.4cqw;
+}
+
+.pv-card-hp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.8cqw;
+  font-family: var(--font-display);
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+
+.pv-card-hp-label {
+  font-size: 2.8cqw;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  opacity: 0.82;
+}
+
+.pv-card-hp-value {
+  font-size: 5.4cqw;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Orbe d'énergie typée */
+.pv-type-orb {
+  --orb-color: #cbd5e1;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 7.2cqw;
+  height: 7.2cqw;
+  border-radius: 9999px;
+  color: #0a0f1a;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #ffffff 0%,
+    color-mix(in srgb, var(--orb-color) 78%, #ffffff) 24%,
+    var(--orb-color) 58%,
+    color-mix(in srgb, var(--orb-color) 52%, #000000) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.55) inset,
+    0 0 12px -2px var(--orb-color),
+    0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.pv-card-orb {
+  width: 8cqw;
+  height: 8cqw;
+}
+
+.pv-type-orb svg {
+  width: 56%;
+  height: 56%;
+  display: block;
+}
+
+/* Saveur (Pokedex) : uniquement sur les grandes cartes. */
+.pv-card-flavor {
+  display: none;
+  position: absolute;
+  left: 4.4cqw;
+  right: 4.4cqw;
+  bottom: 23cqw;
+  z-index: 6;
+  margin: 0;
+  padding: 2.1cqw 2.8cqw;
+  border-radius: 3cqw;
+  background: rgba(5, 8, 16, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 3cqw;
+  font-style: italic;
+  line-height: 1.35;
+  color: rgba(238, 244, 255, 0.88);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+@container (min-width: 260px) {
+  .pv-card-fullart .pv-card-flavor {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
+/* Pied full art : types en pastilles de verre + rareté et numéro. */
 .pv-card-fullart .pv-card-footer {
-  margin-top: auto;
-  padding: 1.8cqw 4.4cqw 4.2cqw;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  gap: 1.7cqw;
+  padding: 6cqw 4.4cqw 4.2cqw;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 7, 14, 0.5) 34%, rgba(4, 7, 14, 0.9) 100%);
 }
 
-.pv-card-fullart .pv-card-body {
-  justify-content: space-between;
+.pv-card-fullart .pv-type-pill {
+  font-size: 3.1cqw;
+  padding: 0.9cqw 2cqw;
+  color: #f4f8ff;
+  background: color-mix(in srgb, var(--type-a, #cbd5e1) 26%, rgba(6, 10, 20, 0.62));
+  border: 1px solid color-mix(in srgb, var(--type-a, #cbd5e1) 58%, transparent);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    0 0 10px -4px color-mix(in srgb, var(--type-a, #cbd5e1) 60%, transparent);
 }
 
-/* Reflet métallique animé sur les raretés premium. */
+.pv-card-fullart .pv-card-meta {
+  font-size: 3cqw;
+  color: rgba(232, 238, 250, 0.78);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
+}
+
+.pv-card-fullart .pv-card-rarity::before {
+  content: "✦";
+  margin-right: 0.7cqw;
+  font-size: 0.86em;
+  opacity: 0.9;
+}
+
+/* Effet brillant / métallique */
 .pv-card-foil {
   position: absolute;
   inset: 0;
@@ -664,7 +996,7 @@ body {
   background-size: 220% 220%, 100% 100%;
   background-position: 0% 50%, 0 0;
   mix-blend-mode: screen;
-  opacity: 0.75;
+  opacity: 0.72;
   animation: pv-foil-sweep 7s linear infinite;
 }
 
@@ -680,7 +1012,7 @@ body {
   }
 }
 
-/* Poussière d'étoiles pour les illustrations spéciales et secrètes. */
+/* Poussière d'étoiles pour les illustrations rares et au-delà. */
 .pv-card-stars {
   position: absolute;
   inset: 0;
@@ -694,7 +1026,7 @@ body {
   background-size: 46% 46%, 38% 38%, 58% 58%;
   background-position: 12% 22%, 68% 74%, 84% 18%;
   mix-blend-mode: screen;
-  opacity: 0.5;
+  opacity: 0.48;
   animation: pv-stars-twinkle 4.5s ease-in-out infinite alternate;
 }
 
@@ -706,15 +1038,6 @@ body {
   to {
     opacity: 0.62;
     transform: scale(1.03);
-  }
-}
-
-@keyframes pv-fullart-rays {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
   }
 }
 
@@ -796,67 +1119,11 @@ body {
   }
 }
 
-/* Secrètes : teinte dorée supplémentaire sur l'illustration. */
-.rarity-secrete .pv-card-art {
-  background:
-    radial-gradient(80% 60% at 50% 30%, rgba(251, 191, 36, 0.32), transparent 68%),
-    radial-gradient(95% 70% at 50% 108%, rgba(180, 83, 9, 0.42), transparent 74%),
-    linear-gradient(165deg, #2a1c07 0%, #0a0703 60%, #1d1206 100%);
-}
-
-.rarity-secrete .pv-card-art::before {
-  background:
-    conic-gradient(
-      from 195deg at 50% 46%,
-      transparent 0deg,
-      rgba(253, 230, 138, 0.42) 18deg,
-      transparent 40deg,
-      transparent 84deg,
-      rgba(251, 191, 36, 0.32) 100deg,
-      transparent 124deg,
-      transparent 190deg,
-      rgba(253, 230, 138, 0.28) 208deg,
-      transparent 232deg
-    );
-}
-
-.rarity-illustration_speciale .pv-card-art {
-  background:
-    radial-gradient(80% 60% at 50% 30%, rgba(244, 114, 182, 0.28), transparent 68%),
-    radial-gradient(75% 55% at 20% 80%, rgba(103, 232, 249, 0.24), transparent 70%),
-    radial-gradient(95% 70% at 50% 108%, rgba(167, 139, 250, 0.34), transparent 74%),
-    linear-gradient(165deg, #1c1430 0%, #08070f 60%, #141024 100%);
-}
-
-.rarity-illustration_rare .pv-card-art {
-  background:
-    radial-gradient(80% 60% at 50% 28%, rgba(249, 168, 212, 0.24), transparent 68%),
-    radial-gradient(80% 60% at 78% 78%, rgba(74, 222, 128, 0.18), transparent 70%),
-    radial-gradient(95% 70% at 50% 108%, rgba(34, 211, 238, 0.26), transparent 74%),
-    linear-gradient(165deg, #141a2c 0%, #08070f 60%, #0d201f 100%);
-}
-
-.rarity-ultra_rare .pv-card-art {
-  background:
-    radial-gradient(80% 60% at 50% 30%, rgba(240, 171, 252, 0.26), transparent 68%),
-    radial-gradient(80% 60% at 72% 82%, rgba(34, 211, 238, 0.2), transparent 70%),
-    linear-gradient(165deg, #1b1330 0%, #08070f 60%, #0a1824 100%);
-}
-
-.rarity-double_rare .pv-card-art {
-  background:
-    radial-gradient(85% 60% at 50% 30%, rgba(253, 224, 71, 0.2), transparent 68%),
-    radial-gradient(80% 60% at 30% 82%, rgba(196, 181, 253, 0.2), transparent 70%),
-    linear-gradient(165deg, #171a2c 0%, #08070f 60%, #141020 100%);
-}
-
-
-
 /* Holographie */
 .pv-holo {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 4;
   border-radius: inherit;
   pointer-events: none;
   opacity: var(--holo-opacity);
@@ -880,7 +1147,7 @@ body {
 .pv-glare {
   position: absolute;
   inset: -40%;
-  z-index: 4;
+  z-index: 5;
   pointer-events: none;
   background: linear-gradient(
     115deg,
@@ -930,15 +1197,15 @@ body {
   --glow: rgba(253, 224, 71, 0.5);
 }
 
-.pv-card-shiny .pv-card-art::before {
+.pv-card-shiny .pv-card-body::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 4;
   border-radius: inherit;
   pointer-events: none;
   background:
-    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55), transparent 34%),
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.5), transparent 34%),
     linear-gradient(
       115deg,
       transparent 32%,
@@ -949,7 +1216,7 @@ body {
   background-size: 100% 100%, 240% 240%;
   background-position: 0% 50%, 0% 50%;
   mix-blend-mode: screen;
-  opacity: 0.7;
+  opacity: 0.68;
   animation: pv-shiny-sweep 6s linear infinite;
 }
 
@@ -965,7 +1232,10 @@ body {
   }
 }
 
-/* Raretés */
+/* ------------------------------------------------------------------ */
+/* Raretés : cadres, halos et traitement de la scène                   */
+/* ------------------------------------------------------------------ */
+
 .rarity-common {
   --frame: linear-gradient(160deg, #93a0b8, #2a3144 45%, #b7c2d8);
   --glow: rgba(148, 163, 184, 0.22);
@@ -979,42 +1249,43 @@ body {
   --holo-opacity: 0.1;
 }
 .rarity-rare {
-  --frame: linear-gradient(160deg, #7dd3fc, #0c4a6e 45%, #bae6fd);
-  --glow: rgba(56, 189, 248, 0.45);
+  --frame: linear-gradient(155deg, #a5dff7, #0f3d58 40%, #7dd3fc 64%, #123a52);
+  --glow: rgba(56, 189, 248, 0.5);
   --rarity-color: #7dd3fc;
-  --holo-opacity: 0.16;
+  --holo-opacity: 0.14;
 }
 .rarity-double_rare {
-  --frame: linear-gradient(160deg, #c4b5fd, #4c1d95 45%, #ddd6fe);
-  --glow: rgba(167, 139, 250, 0.55);
+  --frame: linear-gradient(140deg, #ede9fe, #4c1d95 30%, #a78bfa 52%, #2e1065 76%, #c4b5fd);
+  --glow: rgba(167, 139, 250, 0.58);
   --rarity-color: #c4b5fd;
-  --holo-opacity: 0.22;
+  --holo-opacity: 0.2;
 }
 .rarity-ultra_rare {
-  --frame: linear-gradient(140deg, #f0abfc, #7e22ce 30%, #22d3ee 65%, #f0abfc);
-  --glow: rgba(232, 121, 249, 0.6);
+  --frame: linear-gradient(140deg, #f5d0fe, #7e22ce 28%, #22d3ee 58%, #db2777 80%, #f0abfc);
+  --glow: rgba(232, 121, 249, 0.62);
   --rarity-color: #f0abfc;
-  --holo-opacity: 0.3;
+  --holo-opacity: 0.28;
 }
 .rarity-illustration_rare {
-  --frame: linear-gradient(140deg, #f472b6, #fbbf24 25%, #4ade80 50%, #22d3ee 72%, #a78bfa 90%, #f472b6);
-  --glow: rgba(244, 114, 182, 0.55);
+  --frame: linear-gradient(140deg, #fbcfe8, #fb7185 18%, #fbbf24 34%, #4ade80 50%, #22d3ee 66%, #c084fc 82%, #fbcfe8);
+  --glow: rgba(244, 114, 182, 0.58);
   --rarity-color: #f9a8d4;
-  --holo-opacity: 0.32;
+  --holo-opacity: 0.3;
 }
 .rarity-illustration_speciale {
-  --frame: linear-gradient(135deg, #fde68a, #f472b6 25%, #a78bfa 50%, #67e8f9 75%, #fde68a);
-  --glow: rgba(251, 191, 36, 0.55);
+  --frame: linear-gradient(135deg, #fef3c7, #f472b6 22%, #a78bfa 44%, #67e8f9 66%, #fde68a 84%, #f9a8d4);
+  --glow: rgba(251, 191, 36, 0.58);
   --rarity-color: #fde68a;
-  --holo-opacity: 0.36;
+  --holo-opacity: 0.34;
 }
 .rarity-secrete {
-  --frame: linear-gradient(135deg, #fff7cc, #f59e0b 25%, #fde68a 45%, #b45309 65%, #fde68a 85%, #f59e0b);
-  --glow: rgba(251, 191, 36, 0.7);
-  --rarity-color: #fde68a;
-  --holo-opacity: 0.42;
+  --frame: linear-gradient(135deg, #fffbe6, #f59e0b 22%, #fde68a 42%, #b45309 62%, #fde68a 82%, #f59e0b);
+  --glow: rgba(251, 191, 36, 0.72);
+  --rarity-color: #fbbf24;
+  --holo-opacity: 0.4;
 }
 
+.rarity-ultra_rare,
 .rarity-illustration_rare,
 .rarity-illustration_speciale,
 .rarity-secrete {
@@ -1034,45 +1305,111 @@ body {
   }
 }
 
+/* Traitements spécifiques aux full art de haut rang. */
+.rarity-double_rare .pv-card-body {
+  box-shadow:
+    inset 0 0 0 1px rgba(221, 214, 254, 0.28),
+    inset 0 0 30px rgba(76, 29, 149, 0.22);
+}
+
+.rarity-ultra_rare .pv-card-body {
+  box-shadow:
+    inset 0 0 0 1px rgba(240, 171, 252, 0.34),
+    inset 0 0 34px rgba(126, 34, 206, 0.2);
+}
+
+.rarity-illustration_rare .pv-card-body {
+  box-shadow:
+    inset 0 0 0 1px rgba(251, 207, 232, 0.36),
+    inset 0 0 34px rgba(34, 211, 238, 0.16);
+}
+
+.rarity-illustration_speciale .pv-card-body {
+  box-shadow:
+    inset 0 0 0 1px rgba(253, 230, 138, 0.4),
+    inset 0 0 38px rgba(244, 114, 182, 0.18);
+}
+
+.rarity-secrete .pv-card-body {
+  box-shadow:
+    inset 0 0 0 1px rgba(253, 230, 138, 0.52),
+    inset 0 0 36px rgba(251, 191, 36, 0.16);
+}
+
+.rarity-secrete .pv-card-name {
+  color: #fff9e3;
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(253, 224, 71, 0.42);
+}
+
+.rarity-secrete .pv-card-rarity {
+  color: #fde68a !important;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.44);
+}
+
+.rarity-secrete .pv-card-number {
+  color: rgba(254, 243, 199, 0.86);
+}
+
+.rarity-illustration_speciale .pv-card-rarity {
+  text-shadow: 0 0 12px rgba(253, 230, 138, 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/* Badges                                                              */
+/* ------------------------------------------------------------------ */
+
 .pv-card-badge {
   position: absolute;
-  z-index: 6;
-  font-size: 3.4cqw;
+  z-index: 8;
+  font-size: 3.1cqw;
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 1cqw 2.4cqw;
   border-radius: 9999px;
   line-height: 1;
+  white-space: nowrap;
 }
 
-/* Les badges se posent sur l'illustration, sous la ligne de titre,
+/* Les badges se posent sous la ligne de titre, sur l'illustration,
    pour ne jamais masquer le nom du Pokémon. */
 .pv-badge-new {
-  top: 12cqw;
-  left: 3.5cqw;
+  top: 11.5cqw;
+  left: 3.6cqw;
   color: #fff;
   background: linear-gradient(100deg, #f43f5e, #ec4899);
   box-shadow: 0 4px 14px rgba(244, 63, 94, 0.5);
 }
 
 .pv-badge-qty {
-  top: 12cqw;
-  right: 3.5cqw;
+  top: 11.5cqw;
+  right: 3.6cqw;
   color: #fff;
-  background: rgba(4, 6, 13, 0.75);
+  background: rgba(4, 6, 13, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
+}
+
+.pv-card-fullart .pv-badge-new,
+.pv-card-fullart .pv-badge-qty {
+  top: 17.6cqw;
 }
 
 .pv-badge-variant {
-  bottom: 2cqw;
-  right: 2cqw;
-  color: #0a0d16;
+  position: static;
+  flex-shrink: 0;
+  color: #1a1206;
   background: linear-gradient(100deg, #fde68a, #fbbf24);
-  font-size: 3cqw;
+  font-size: 2.8cqw;
+  padding: 0.8cqw 1.8cqw;
+  letter-spacing: 0.06em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
-/* Silhouette / carte manquante */
+/* ------------------------------------------------------------------ */
+/* Silhouette / carte manquante                                        */
+/* ------------------------------------------------------------------ */
+
 .pv-card-locked {
   --frame: linear-gradient(160deg, #232b3f, #0b0f19 50%, #1b2233);
   --glow: rgba(255, 255, 255, 0.05);
@@ -1083,9 +1420,23 @@ body {
   background: linear-gradient(180deg, #0d1220, #070a12);
 }
 
+.pv-card-locked .pv-card-art {
+  background: linear-gradient(180deg, #0d1220, #070a12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.pv-card-locked .pv-card-art::before {
+  display: none;
+}
+
+.pv-card-locked .pv-card-art-frame {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
 .pv-card-locked .pv-silhouette {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1637,8 +1988,14 @@ body {
   .pv-card-stars,
   .pv-card-premium::after,
   .pv-card-mythic::before,
-  .pv-card-fullart .pv-card-art::before,
-  .pv-card-shiny .pv-card-art::before {
+  .pv-card-art::before,
+  .pv-card-shiny .pv-card-body::before,
+  .pv-scene-particle,
+  .pv-scene-mood,
+  .rarity-ultra_rare,
+  .rarity-illustration_rare,
+  .rarity-illustration_speciale,
+  .rarity-secrete {
     animation: none;
   }
 }
